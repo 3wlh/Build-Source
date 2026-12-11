@@ -2,19 +2,14 @@ name: Actions Repository Cleanup
 
 on:
   workflow_dispatch:
-    inputs:
-      manual:
-        description: "删除工作流运行"
-        type: boolean
-        default: true
-      commits:
-        description: "重置提交历史"
-        type: boolean
-        default: false
 
+permissions:
+  contents: write   # 如果对方需要写内容（一般“清理运行记录”只需要 actions）
+  actions: write    # 允许操作 Actions（删除 workflow run 必要）
+  
 jobs:
-  cleanup:
-    uses: 3wlh/Actions/.github/workflows/Call_Actions.yml@main
+  Call_Actions:
+    uses: 3wlh/Actions/.github/workflows/Call_Remove_Workflows.yml@main
+    secrets: inherit
     with:
-      manual: ${{ inputs.manual || false }}
-      commits: ${{ inputs.commits || false }}
+      all: false
