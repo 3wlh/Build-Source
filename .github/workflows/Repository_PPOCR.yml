@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: your-org/another-private-repo
+          token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust（含 windows-gnu 目标）
         uses: dtolnay/rust-toolchain@stable
@@ -76,6 +79,9 @@ jobs:
       JOBS: "2"
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: your-org/another-private-repo
+          token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust（含 linux/arm64 目标）
         uses: dtolnay/rust-toolchain@stable
@@ -123,6 +129,9 @@ jobs:
     # timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: your-org/another-private-repo
+          token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust
         uses: dtolnay/rust-toolchain@stable
