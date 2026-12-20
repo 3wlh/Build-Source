@@ -174,3 +174,47 @@ jobs:
   #       with:
   #         name: PPOCR-macos-amd64
   #         path: build/macos-amd64/PPOCR-macos-amd64.zip
+
+
+
+  release:
+    name: Upload to Release
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Initialization Settings
+        run: |
+          sudo timedatectl set-timezone "Asia/Shanghai"
+          echo "Time=$(date "+%Y.%m.%d_%H%M%S")" >> "$GITHUB_ENV"
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
+      - name: Delete GitHub Release
+        uses: dev-drprasad/delete-tag-and-release@master
+        with:
+          repo: 3wlh/PPOCR
+          tag_name: ${{ env.Time }}
+          delete_release: true
+          github_token: ${{ secrets.TOKEN_GITHUB }}
+        continue-on-error: true
+
+
+      - name: Upload as release assets GitHub
+        uses: softprops/action-gh-release@master
+        with:
+          repository: 3wlh/PPOCR
+          token: ${{ secrets.TOKEN_GITHUB }}
+          tag_name: ${{ env.Time }}
+          name: Build：PPOCR
+          files: |
+            *.deb
+            *.zip
+            *.exe
+          body: |
+            ## 软件信息：
+            - 编译时间：`${{ env.Time }}`
