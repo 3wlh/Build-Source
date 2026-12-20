@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: your-org/another-private-repo
+          repository: 3wlh/PPOCR
           token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust（含 windows-gnu 目标）
@@ -80,7 +80,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: your-org/another-private-repo
+          repository: 3wlh/PPOCR
           token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust（含 linux/arm64 目标）
@@ -130,7 +130,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: your-org/another-private-repo
+          repository: 3wlh/PPOCR
           token: ${{ secrets.TOKEN_GITHUB }}
 
       - name: 安装 Rust
