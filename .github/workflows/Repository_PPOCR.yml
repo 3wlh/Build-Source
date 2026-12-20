@@ -97,13 +97,15 @@ jobs:
         run: cargo install --locked cargo-zigbuild --version 0.25.1
 
       - name: 增加 swap
-        # runner 只有 7GB 内存，新版 zig/LLVM 编 glslang 的 SPIRV（doc.cpp 等）与 ncnn 的
-        # arch-opt 源文件时峰值内存更吃紧，会直接被 OOM Killer 杀掉（make: Killed，exit 143）
         run: |
-          sudo fallocate -l 4G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          swapon --show
+          df -h /
+          if [ "$(free -m | awk '/^Swap:/{print $2}')" -lt 4096 ]; then
+            sudo fallocate -l 4G /swapfile.ppocr || sudo dd if=/dev/zero of=/swapfile.ppocr bs=1M count=4096 status=none
+            sudo chmod 600 /swapfile.ppocr
+            sudo mkswap /swapfile.ppocr
+            sudo swapon /swapfile.ppocr
+          fi
           free -h
 
       - name: 缓存 ncnn 预编译库
