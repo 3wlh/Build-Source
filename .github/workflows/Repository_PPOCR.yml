@@ -1,4 +1,4 @@
-name: Build PPOCR
+name: Repository PPOCR Build
 
 # Windows / Linux / macOS 三平台编译，产物以 artifact 形式提供下载
 on:
