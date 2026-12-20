@@ -73,8 +73,9 @@ jobs:
       # 本地目标也走 cargo-zigbuild：build.rs 固定链 static=c++，
       # 只有统一用 zig 的 libc++ 才不会和系统 libstdc++ 打架
       FORCE_ZIG: "1"
-      # 产物兼容较老的发行版（glibc 2.17 是 zig 支持的最低版本）
-      GLIBC_VER: "2.17"
+      # 产物兼容较老的发行版。不能再压到 2.17：cpui 渲染层用到 memfd_create，
+      # 它是 glibc 2.27 才有的符号，压到 2.17 会在链接期 undefined symbol
+      GLIBC_VER: "2.28"
       # glslang/ncnn 单个 TU 的内存峰值较大，7GB 的 runner 上并行度再高会被 OOM Killer 杀掉
       JOBS: "2"
     steps:
